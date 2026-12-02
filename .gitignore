@@ -1,0 +1,7 @@
+/build/
+
+# Keep optional presentation media out of the public source repository
+/src/main/webapp/assets/audio/
+/src/main/webapp/assets/video/
+/src/main/webapp/presentation-video.html
+/src/main/webapp/video-player.html

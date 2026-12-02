@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Video Presentation Deck</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--dark);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .presentation-header {
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .slide-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .slide {
+            display: none;
+            max-width: 1000px;
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .teleprompter-box {
+            background: #0f172a;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .teleprompter-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .presentation-footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .badge-tech {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .timer-display {
+            font-family: monospace;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Bar -->
+    <header class="presentation-header">
+        <div class="d-flex align-items-center gap-3">
+            <span class="fw-bold fs-5 text-white d-flex align-items-center gap-2">
+                <i class="bi bi-play-circle-fill text-primary"></i> TaskFlow Pro Presentation
+            </span>
+            <span class="badge-tech">Java EE Full-Stack Portfolio</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="timer-display" id="timer">00:00</div>
+            <button class="btn btn-outline-light btn-sm" id="timerBtn" onclick="toggleTimer()">
+                <i class="bi bi-stopwatch"></i> Start Timer
+            </button>
+            <a href="dashboard" class="btn btn-primary btn-sm">
+                <i class="bi bi-box-arrow-up-right me-1"></i> Open App
+            </a>
+        </div>
+    </header>
+
+    <!-- Slide Container -->
+    <main class="slide-container">
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide active" id="slide-1">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 1 of 6 • (0:00 - 1:00)</span>
+                    <h2 class="fw-bold text-white mb-1">Advanced Task Management System</h2>
+                    <h5 class="text-secondary fw-normal">Enterprise Portfolio &amp; Technical Interview Presentation</h5>
+                </div>
+                <div class="d-flex gap-2">
+                    <span class="badge-tech">Jakarta EE 10</span>
+                    <span class="badge-tech">Tomcat 10.1</span>
+                    <span class="badge-tech">MySQL 8.0</span>
+                </div>
+            </div>
+
+            <div class="row g-3 my-2">
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <i class="bi bi-layers-fill text-primary fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold text-white">Pure MVC Architecture</h6>
+                        <p class="text-muted small mb-0">Model, View, Controller, and DAO pattern without reliance on heavy frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <i class="bi bi-shield-lock-fill text-success fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold text-white">Defensive Security</h6>
+                        <p class="text-muted small mb-0">PBKDF2 password hashing, SQL injection immunity, XSS escaping, IDOR protection.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <i class="bi bi-window-desktop text-info fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold text-white">Modern UX</h6>
+                        <p class="text-muted small mb-0">Bootstrap 5, Chart.js analytics, HTML5 drag &amp; drop Kanban, monthly calendar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> What to Say (Speaker Notes):</div>
+                "Hello everyone! My name is Chaithanya, and today I'm presenting <strong>TaskFlow Pro</strong>, a modern full-stack task management system developed using Java, Jakarta Servlets, JDBC, MySQL, Bootstrap 5, and Chart.js. I engineered this project to demonstrate rock-solid fundamentals in core enterprise Java and secure database design without hiding mechanics behind Spring Boot."
+            </div>
+        </div>
+
+        <!-- Slide 2: Database Schema & MySQL -->
+        <div class="slide" id="slide-2">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 2 of 6 • (1:00 - 2:15)</span>
+                    <h2 class="fw-bold text-white mb-1">MySQL Database Architecture</h2>
+                    <h5 class="text-secondary fw-normal">Relational Design, Integrity Constraints &amp; Audit Trail</h5>
+                </div>
+                <span class="badge-tech">task_management_db</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary h-100">
+                        <h6 class="fw-bold text-info"><i class="bi bi-people-fill me-1"></i> `users` Table</h6>
+                        <ul class="text-muted small ps-3 mb-0">
+                            <li><code>user_id</code> (PK, Auto-inc)</li>
+                            <li><code>username</code> VARCHAR(100)</li>
+                            <li><code>email</code> VARCHAR(150) UNIQUE</li>
+                            <li><code>password</code> (PBKDF2 Hash)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary h-100">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-list-check me-1"></i> `tasks` Table</h6>
+                        <ul class="text-muted small ps-3 mb-0">
+                            <li>Status: PENDING, IN_PROGRESS, COMPLETED</li>
+                            <li>Priority: LOW, MEDIUM, HIGH, URGENT</li>
+                            <li>Category: WORK, STUDY, PERSONAL, SHOPPING, OTHER</li>
+                            <li>FK <code>user_id</code> with ON DELETE CASCADE</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-dark rounded border border-secondary h-100">
+                        <h6 class="fw-bold text-warning"><i class="bi bi-clock-history me-1"></i> `task_activity` Table</h6>
+                        <ul class="text-muted small ps-3 mb-0">
+                            <li>Stores complete historical audit log</li>
+                            <li>Actions: CREATE, UPDATE, STATUS, DELETE</li>
+                            <li><strong>Preserves deletion records</strong> for enterprise compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> What to Say (Speaker Notes):</div>
+                "In MySQL, the schema is 3NF normalized. The `tasks` table enforces CHECK constraints on status, priority, and category, and is indexed on due_date and status for rapid querying. Crucially, our `task_activity` table is decoupled from cascading delete—when a user deletes a task, the task row is removed, but the audit entry is permanently preserved for accountability."
+            </div>
+        </div>
+
+        <!-- Slide 3: Backend & Servlets in Eclipse -->
+        <div class="slide" id="slide-3">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 3 of 6 • (2:15 - 3:45)</span>
+                    <h2 class="fw-bold text-white mb-1">Backend Architecture in Eclipse</h2>
+                    <h5 class="text-secondary fw-normal">DAO Layer, PreparedStatements, Transactions &amp; Security</h5>
+                </div>
+                <span class="badge-tech">src/main/java</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-success"><i class="bi bi-code-slash me-1"></i> TaskDAO &amp; SQL Injection Protection</h6>
+                        <p class="text-muted small mb-0">Dynamic parameterized query builder with an allowlist for sort columns (<code>created_date</code>, <code>due_date</code>, <code>task_name</code>, <code>priority</code>, <code>status</code>) preventing malicious SQL injection attacks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-arrow-repeat me-1"></i> ACID Transactions</h6>
+                        <p class="text-muted small mb-0">Task creation, status updates, and deletions execute inside database transactions (<code>con.setAutoCommit(false)</code>) ensuring both task data and activity audit logs commit atomically.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-danger"><i class="bi bi-shield-check me-1"></i> PBKDF2 Password Hashing</h6>
+                        <p class="text-muted small mb-0">PBKDF2 with HMAC-SHA256, 120,000 iterations, and 16-byte cryptographically secure random salt in <code>PasswordUtil.java</code>.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-info"><i class="bi bi-person-badge me-1"></i> Ownership Enforcement (IDOR Mitigation)</h6>
+                        <p class="text-muted small mb-0">Every single database query strictly requires <code>WHERE user_id = ?</code>, guaranteeing complete data isolation between users.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> What to Say (Speaker Notes):</div>
+                "In Eclipse, our DAO classes encapsulate all JDBC operations. We use allowlisted column sorting to eliminate SQL injection, wrap updates in database transactions to guarantee atomic audit logging, and enforce user ID checks on every operation so users cannot tamper with another user's tasks."
+            </div>
+        </div>
+
+        <!-- Slide 4: Frontend & Live Walkthrough -->
+        <div class="slide" id="slide-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 4 of 6 • (3:45 - 6:00)</span>
+                    <h2 class="fw-bold text-white mb-1">Frontend &amp; Live Application Demo</h2>
+                    <h5 class="text-secondary fw-normal">Bootstrap 5, Chart.js, HTML5 Drag-and-Drop &amp; Fetch API</h5>
+                </div>
+                <span class="badge-tech">localhost:1512</span>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-primary d-block">1. Dashboard &amp; Analytics</strong>
+                        5 summary cards + 4 Chart.js charts (Status, Priority, Category, 7-day Velocity).
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-info d-block">2. My Tasks Data Grid</strong>
+                        Multi-criteria filters, safe sorting, dynamic pagination (5, 10, 20 items per page).
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-warning d-block">3. Interactive Kanban Board</strong>
+                        3 columns with native drag &amp; drop, async Fetch API updates and toast alerts.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-danger d-block">4. Monthly Calendar</strong>
+                        Grid rendering, overdue alerts, click-to-schedule with prefilled dates.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-success d-block">5. Activity Audit Log</strong>
+                        Chronological timeline tracking every creation, edit, transition, and deletion.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2 bg-dark rounded border border-secondary small">
+                        <strong class="text-white d-block">6. Unified Responsive Layout</strong>
+                        Sidebar navigation, top header, mobile collapse, and consistent badge themes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> What to Say (Speaker Notes):</div>
+                "Now we switch to our browser to demonstrate the UI. The dashboard features real-time Chart.js charts. On 'My Tasks', we can combine search and multiple filters, while our Kanban board lets us drag cards between columns with asynchronous Fetch API persistence without page reloads!"
+            </div>
+        </div>
+
+        <!-- Slide 5: Live CRUD Demonstration Prompt -->
+        <div class="slide" id="slide-5">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 5 of 6 • (6:00 - 7:00)</span>
+                    <h2 class="fw-bold text-white mb-1">Live End-to-End CRUD Demonstration</h2>
+                    <h5 class="text-secondary fw-normal">Switch to Browser Window Now to Perform Live Actions</h5>
+                </div>
+                <span class="badge-tech bg-success text-white">Live Action</span>
+            </div>
+
+            <div class="p-3 bg-dark rounded border border-success mb-3">
+                <h6 class="fw-bold text-success mb-2"><i class="bi bi-check-circle-fill me-1"></i> Steps to perform on screen right now:</h6>
+                <ol class="text-white-50 small mb-0 ps-3">
+                    <li class="mb-1"><strong>Add Task:</strong> Click <em>+ Add Task</em> $\rightarrow$ Name: "Prepare Final Demo", Priority: HIGH, Category: WORK $\rightarrow$ Save.</li>
+                    <li class="mb-1"><strong>Kanban Update:</strong> Open <em>Kanban Board</em> $\rightarrow$ Drag the task from PENDING to IN_PROGRESS.</li>
+                    <li class="mb-1"><strong>Audit Verification:</strong> Open <em>Activity History</em> $\rightarrow$ Verify "STATUS_CHANGED" is logged with timestamp.</li>
+                    <li class="mb-1"><strong>Delete &amp; Preserve:</strong> Go to <em>My Tasks</em> $\rightarrow$ Click Delete $\rightarrow$ Confirm modal $\rightarrow$ Return to Activity History to show the preserved record.</li>
+                </ol>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> What to Say (Speaker Notes):</div>
+                "Let's perform a live workflow test. I'll add a new task, move it across the Kanban board, and show how the activity history records each modification. Finally, when I delete the task, notice how the audit trail retains the deletion record permanently."
+            </div>
+        </div>
+
+        <!-- Slide 6: Summary & Conclusion -->
+        <div class="slide" id="slide-6">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase small">Slide 6 of 6 • (7:00 - 8:00)</span>
+                    <h2 class="fw-bold text-white mb-1">Conclusion &amp; Key Highlights</h2>
+                    <h5 class="text-secondary fw-normal">Why TaskFlow Pro is Interview-Ready</h5>
+                </div>
+                <span class="badge-tech">Summary</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-white">1. Core Java Mastery</h6>
+                        <p class="text-muted small mb-0">Mastery of Servlets, Filters, JDBC, and HTTP session lifecycles without framework abstractions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-white">2. Production-Grade Database</h6>
+                        <p class="text-muted small mb-0">Constraints, transactions, B-tree indexes, and audit compliance in MySQL.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-white">3. Robust Security Mindset</h6>
+                        <p class="text-muted small mb-0">PBKDF2 password hashing, SQL parameterization, XSS escaping, IDOR protection.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark rounded border border-secondary">
+                        <h6 class="fw-bold text-white">4. Full-Stack Fluency</h6>
+                        <p class="text-muted small mb-0">Seamless integration between Java Servlets backend and interactive Bootstrap 5 frontend.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <div class="teleprompter-title"><i class="bi bi-mic me-1"></i> Closing Statement:</div>
+                "Thank you for watching this presentation! TaskFlow Pro demonstrates comprehensive full-stack capability, secure software design, and scalable architecture. I welcome any questions regarding the implementation."
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="presentation-footer">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-light btn-sm" id="prevBtn" onclick="changeSlide(-1)">
+                <i class="bi bi-chevron-left"></i> Previous
+            </button>
+            <button class="btn btn-primary btn-sm" id="nextBtn" onclick="changeSlide(1)">
+                Next <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+        <div class="text-muted small" id="slideIndicator">Slide 1 of 6</div>
+        <div class="text-muted small">Tip: Use <strong>Left</strong> / <strong>Right</strong> arrow keys to switch slides</div>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((s, idx) => {
+                s.classList.toggle('active', (idx + 1) === currentSlide);
+            });
+            document.getElementById('slideIndicator').textContent = `Slide ${currentSlide} of ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = (currentSlide === 1);
+            document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+        }
+
+        function changeSlide(direction) {
+            currentSlide = Math.min(Math.max(1, currentSlide + direction), totalSlides);
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerBtn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.innerHTML = '<i class="bi bi-play"></i> Resume';
+            } else {
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                    const secs = String(timerSeconds % 60).padStart(2, '0');
+                    document.getElementById('timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+                btn.innerHTML = '<i class="bi bi-pause"></i> Pause';
+            }
+        }
+
+        updateSlide();
+    </script>
+</body>
+</html>
